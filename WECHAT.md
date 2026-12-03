@@ -34,28 +34,28 @@ subprocess.run(["wechat", "send", "训练完成，结果位于 runs/exp42"], che
 
 ## 新 host 首次安装
 
-将整个分发包解压到新 host。安装包是同目录的 `wechat_task_notify-0.4.0-py3-none-any.whl`。需要 Python 3.8+、可用的 pip 或 pipx，以及访问微信 iLink 的 HTTPS 网络。安装依赖需要访问 Python 包索引或本地镜像。如果机器上已有同名命令，先确认其来源。
+将整个分发包解压到新 host。安装包是同目录的 `weping-0.4.1-py3-none-any.whl`。需要 Python 3.8+、可用的 pip 或 pipx，以及访问微信 iLink 的 HTTPS 网络。安装依赖需要访问 Python 包索引或本地镜像。如果机器上已有同名命令，先确认其来源。
 
 在解压目录运行（Linux/macOS/Windows，已安装 pipx）：
 
 ```sh
-pipx install ./wechat_task_notify-0.4.0-py3-none-any.whl
+pipx install ./weping-0.4.1-py3-none-any.whl
 pipx ensurepath
 ```
 
-已用 pipx 安装旧版时，在解压目录执行 `pipx install --force ./wechat_task_notify-0.4.0-py3-none-any.whl`。
+从 wechat-task-notify 迁移时，先运行 `pipx uninstall wechat-task-notify`。已安装 WePing 时，在解压目录执行 `pipx install --force ./weping-0.4.1-py3-none-any.whl`。
 
 在新终端执行后续步骤。若没有 pipx，Linux 也可以直接使用独立虚拟环境：
 
 ```sh
 python3 -m venv "$HOME/.local/share/wechat-notify-venv"
-"$HOME/.local/share/wechat-notify-venv/bin/python" -m pip install ./wechat_task_notify-0.4.0-py3-none-any.whl
+"$HOME/.local/share/wechat-notify-venv/bin/python" -m pip install ./weping-0.4.1-py3-none-any.whl
 mkdir -p "$HOME/.local/bin"
 ln -s "$HOME/.local/share/wechat-notify-venv/bin/wechat" "$HOME/.local/bin/wechat"
 export PATH="$HOME/.local/bin:$PATH"
 ```
 
-把上面的 PATH 设置加入运行 agent 的环境，确保新会话也能找到命令。Windows 也可用 `python -m pip install --user ./wechat_task_notify-0.4.0-py3-none-any.whl`，并确保用户 Python 的 Scripts 目录在 PATH 中。
+把上面的 PATH 设置加入运行 agent 的环境，确保新会话也能找到命令。Windows 也可用 `python -m pip install --user ./weping-0.4.1-py3-none-any.whl`，并确保用户 Python 的 Scripts 目录在 PATH 中。
 
 ## 绑定并验收
 

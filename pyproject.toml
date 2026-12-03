@@ -3,7 +3,7 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "wechat-task-notify"
+name = "weping"
 description = "Send text and image task notifications to your paired WeChat account"
 readme = "README.md"
 dynamic = ["version"]
@@ -11,7 +11,7 @@ requires-python = ">=3.8"
 dependencies = ["requests>=2.25,<3", "qrcode[pil]>=7,<9", "cryptography>=41", "filelock>=3.12"]
 
 [project.urls]
-Repository = "https://github.com/YRYangang/wechat-task-notify"
+Repository = "https://github.com/YRYangang/weping"
 
 [project.scripts]
 wechat = "wechat_cli:main"

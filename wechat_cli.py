@@ -15,7 +15,7 @@ from urllib.parse import urlencode, urlparse
 import requests
 from filelock import FileLock, Timeout as LockTimeout
 
-__version__ = "0.4.0"
+__version__ = "0.4.1"
 
 ROOT = (Path(os.environ["LOCALAPPDATA"]) / "WeixinTaskNotify" if os.name == "nt"
         else Path.home() / ".local" / "share" / "weixin-notify")
