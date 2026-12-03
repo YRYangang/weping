@@ -1,37 +1,43 @@
 # WePing
 
-![WePing 使用示意图：从终端发送 loss.png，在微信里查看训练曲线。](https://raw.githubusercontent.com/YRYangang/weping/main/docs/weping.png)
+![WePing · 在命令行里，给自己发微信。](https://raw.githubusercontent.com/YRYangang/weping/main/docs/cover.png)
 
-在训练脚本或批处理任务结束时，运行一条命令，把文字结果或 PNG、JPEG 图片发到自己的微信。首次扫码绑定后，每次发送都可以独立运行。
+把终端里的文字和图片发到自己的微信。你可以从服务器给自己发一条备份结果，让定时任务推送每日报表，或在本地把刚导出的设计稿发到手机上看。任何能调用命令行的脚本或工具都可以使用 WePing。
 
-**Python 3.8+** · **Windows / macOS / Linux** · [下载发行包](https://github.com/YRYangang/weping/releases/latest) · [部署到远端机器](https://github.com/YRYangang/weping/blob/main/WECHAT.md)
+[PyPI](https://pypi.org/project/weping/) · [部署指南](https://github.com/YRYangang/weping/blob/main/WECHAT.md) · Python 3.8+ · Windows / macOS / Linux
 
-## 安装
-
-```sh
-python -m pip install https://github.com/YRYangang/weping/releases/download/v0.4.1/weping-0.4.1-py3-none-any.whl
-```
-
-从旧包迁移时，先在原 Python 环境运行 `python -m pip uninstall wechat-task-notify`，再安装 WePing。通过 pipx 安装的用户先运行 `pipx uninstall wechat-task-notify`，再用 `pipx install` 安装上方链接。绑定保存在用户目录，迁移后可直接运行 `wechat status` 检查。
-
-## 第一次发送
-
-在运行任务的机器上执行 `wechat login`，用手机微信扫码，再给机器人发一条私聊。终端显示 `Configured` 后，可以运行：
+## 安装与绑定
 
 ```sh
-wechat test
-wechat send "exp42 训练完成，验证集准确率 87.3%"
-wechat send --image "runs/exp42/loss.png"
+python -m pip install weping
+wechat login
 ```
 
-`wechat test` 会发送一条测试消息。终端显示 `Accepted by WeChat` 表示微信接口已接受请求。打开手机上的会话即可确认送达。
+在运行命令的机器上登录，用微信扫码，再给机器人发一条私聊。终端显示 `Configured` 后，运行 `wechat test` 就能收到第一条测试消息。
 
-## 接入脚本
+## 发文字，发图片
+
+```sh
+wechat send "昨晚的备份已完成，归档文件共 3 个。"
+wechat send --image "exports/poster-preview.jpg"
+```
+
+文字作为一个参数传入。图片支持本地 PNG 和 JPEG。终端显示 `Accepted by WeChat` 表示微信接口已接受请求。
+
+## 从脚本调用
+
+已有脚本可以直接调用 `wechat send`。例如，在每日报表生成后，把当天的摘要发送到手机：
 
 ```python
 import subprocess
+from datetime import date
 
-subprocess.run(["wechat", "send", "--image", "runs/exp42/loss.png"], check=True)
+summary = f"{date.today():%m/%d} 日报已生成"
+subprocess.run(["wechat", "send", summary], check=True)
 ```
 
-脚本可以用 `wechat status --json` 读取本地绑定状态。换账号时运行 `wechat logout`，再重新登录。所有命令和参数可用 `wechat --help` 查看。
+用 `wechat status --json` 检查本地绑定状态。换账号时，运行 `wechat logout` 后重新登录。更多参数见 `wechat --help`。
+
+### 从旧包迁移
+
+先在原 Python 环境运行 `python -m pip uninstall wechat-task-notify`，再运行 `python -m pip install weping`。使用 pipx 时，对应命令为 `pipx uninstall wechat-task-notify` 和 `pipx install weping`。已有绑定保存在用户目录，迁移后可用 `wechat status` 确认。
