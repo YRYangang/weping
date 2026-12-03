@@ -37,7 +37,3 @@ subprocess.run(["wechat", "send", summary], check=True)
 ```
 
 用 `wechat status --json` 检查本地绑定状态。换账号时，运行 `wechat logout` 后重新登录。更多参数见 `wechat --help`。
-
-### 从旧包迁移
-
-先在原 Python 环境运行 `python -m pip uninstall wechat-task-notify`，再运行 `python -m pip install weping`。使用 pipx 时，对应命令为 `pipx uninstall wechat-task-notify` 和 `pipx install weping`。已有绑定保存在用户目录，迁移后可用 `wechat status` 确认。

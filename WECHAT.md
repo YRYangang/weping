@@ -43,7 +43,7 @@ pipx install ./weping-0.4.1-py3-none-any.whl
 pipx ensurepath
 ```
 
-从 wechat-task-notify 迁移时，先运行 `pipx uninstall wechat-task-notify`。已安装 WePing 时，在解压目录执行 `pipx install --force ./weping-0.4.1-py3-none-any.whl`。
+已安装 WePing 时，在解压目录执行 `pipx install --force ./weping-0.4.1-py3-none-any.whl`。
 
 在新终端执行后续步骤。若没有 pipx，Linux 也可以直接使用独立虚拟环境：
 
@@ -56,6 +56,10 @@ export PATH="$HOME/.local/bin:$PATH"
 ```
 
 把上面的 PATH 设置加入运行 agent 的环境，确保新会话也能找到命令。Windows 也可用 `python -m pip install --user ./weping-0.4.1-py3-none-any.whl`，并确保用户 Python 的 Scripts 目录在 PATH 中。
+
+## 从旧包迁移
+
+先在原 Python 环境运行 `python -m pip uninstall wechat-task-notify`，再运行 `python -m pip install weping`。使用 pipx 时，对应命令为 `pipx uninstall wechat-task-notify` 和 `pipx install weping`。已有绑定保存在用户目录，迁移后可用 `wechat status` 确认。
 
 ## 绑定并验收
 
